@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>集合與邏輯｜段考互動總複習</title>
+  <meta name="description" content="Foundations of Higher Mathematics（Fletcher &amp; Patty）段考互動總複習網站：Ch.4.4–4.7、Ch.5.1–5.7、Ch.6.1–6.3、Ch.7.1, 7.2, 7.4，含 CRT 驗算器、排列合成追蹤圖、像與逆像實驗台、證明翻卡與 16 題陷阱測驗。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;0,700;1,400&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+TC:wght@400;500;700;800&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a href="#main-stage" class="skip-link">跳至主要內容</a>
+
+  <header class="top-nav">
+    <div class="top-nav-inner">
+      <a href="#overview" class="brand" id="brand-home" aria-label="集合與邏輯首頁">
+        <span class="brand-mark" aria-hidden="true">
+          <svg class="icon" viewBox="0 0 24 24">
+            <circle cx="9.5" cy="12" r="5.5"/>
+            <circle cx="14.5" cy="12" r="5.5"/>
+          </svg>
+        </span>
+        <span>集合與邏輯複習</span>
+      </a>
+
+      <nav class="nav-tabs" role="tablist" aria-label="章節與互動工具導覽" id="nav-tabs">
+        <button type="button" class="nav-tab" role="tab" data-tab="overview" aria-selected="true">總覽與先備</button>
+        <button type="button" class="nav-tab" role="tab" data-tab="ch4" aria-selected="false">Ch.4</button>
+        <button type="button" class="nav-tab" role="tab" data-tab="ch5" aria-selected="false">Ch.5</button>
+        <button type="button" class="nav-tab" role="tab" data-tab="ch6" aria-selected="false">Ch.6</button>
+        <button type="button" class="nav-tab" role="tab" data-tab="ch7" aria-selected="false">Ch.7</button>
+        <button type="button" class="nav-tab" role="tab" data-tab="labs" aria-selected="false">互動實驗室</button>
+        <button type="button" class="nav-tab" role="tab" data-tab="cheatsheet" aria-selected="false">考前總表</button>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="search-wrap">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"/>
+            <line x1="20" y1="20" x2="16.2" y2="16.2"/>
+          </svg>
+          <input type="search" id="search-input" class="search-input" placeholder="搜尋定理、反例…" aria-label="搜尋全站內容">
+          <button type="button" id="search-clear" class="search-clear" aria-label="清除搜尋">
+            <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"/>
+              <line x1="6" y1="6" x2="18" y2="18"/>
+            </svg>
+          </button>
+        </div>
+
+        <a href="fhm-exam-review.pdf" download class="icon-btn primary-outline" title="下載 21 頁總複習 PDF">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3v12"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <path d="M5 20h14"/>
+          </svg>
+          <span class="btn-label-desktop">PDF</span>
+        </a>
+
+        <button type="button" id="theme-toggle" class="icon-btn" aria-label="切換深淺色模式" title="切換深夜黑板模式">
+          <svg class="icon icon-sm" id="theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>
+          </svg>
+          <svg class="icon icon-sm" id="theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true" style="display:none;">
+            <circle cx="12" cy="12" r="4"/>
+            <line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/>
+            <line x1="4.9" y1="4.9" x2="7.1" y2="7.1"/><line x1="16.9" y1="16.9" x2="19.1" y2="19.1"/>
+            <line x1="2" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="22" y2="12"/>
+            <line x1="4.9" y1="19.1" x2="7.1" y2="16.9"/><line x1="16.9" y1="7.1" x2="19.1" y2="4.9"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero" aria-label="課程範圍與複習進度">
+    <div class="hero-inner">
+      <div>
+        <h1>集合與邏輯：段考總複習</h1>
+        <p class="hero-lead">
+          依據 Peter Fletcher &amp; C. Wayne Patty《<em>Foundations of Higher Mathematics</em>》，完整涵蓋
+          <strong>Ch.4（§4.4–4.7）</strong>、<strong>Ch.5（§5.1–5.7）</strong>、<strong>Ch.6（§6.1–6.3）</strong>與
+          <strong>Ch.7（§7.1, §7.2, §7.4）</strong>。支援證明遮蔽默寫、互動驗算實驗室與 16 題陷阱隨堂測驗。
+        </p>
+        <div class="hero-actions">
+          <button type="button" class="btn btn-brass" data-go-tab="ch4">開始依章複習</button>
+          <button type="button" class="btn btn-ghost-light" data-go-tab="labs">開啟互動實驗室</button>
+          <a href="fhm-exam-review.pdf" download class="btn btn-ghost-light">
+            <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 3v12"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <path d="M5 20h14"/>
+            </svg>
+            下載 21 頁 PDF
+          </a>
+        </div>
+      </div>
+
+      <div class="progress-panel" aria-live="polite">
+        <div class="progress-top">
+          <span>小節複習進度</span>
+          <strong id="progress-text">0 / 17 節</strong>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="17" aria-valuenow="0" id="progress-bar-wrap">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+        <div class="progress-meta">
+          <span id="flash-progress-text">證明翻卡：0 / 12 張</span>
+          <button type="button" class="reset-link" id="reset-progress">重設進度</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="main-stage" id="main-stage">
+    <div id="search-banner-host"></div>
+    <div id="stage-content"></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <span>教材依據：Fletcher &amp; Patty《Foundations of Higher Mathematics》｜精準排除 §4.1–4.3、§6.4、§7.3、§7.5–7.7</span>
+      <span><a href="fhm-exam-review.pdf" download>下載列印用 21 頁 PDF</a> ・ <a href="#labs" data-go-tab="labs">互動實驗室</a></span>
+    </div>
+  </footer>
+
+  <script src="content-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
